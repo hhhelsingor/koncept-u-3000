@@ -1,0 +1,59 @@
+.app-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-inline-start: auto;
+}
+
+.account-menu {
+  position: relative;
+  flex: none;
+}
+
+.account-menu > .account-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.account-avatar::-webkit-details-marker {
+  display: none;
+}
+
+.account-avatar:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.account-profile {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-end: 0;
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  max-width: min(18rem, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 4px 14px rgb(0 45 88 / 12%);
+  overflow-wrap: anywhere;
+}
+
+.account-profile small {
+  margin-block-start: 4px;
+  color: var(--muted);
+}

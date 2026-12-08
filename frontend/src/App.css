@@ -1,0 +1,117 @@
+#root {
+  --app-content-width: 1080px;
+  --app-gutter: clamp(16px, 3vw, 32px);
+}
+
+#root > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px max(var(--app-gutter), calc((100% - var(--app-content-width)) / 2));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+#root > header > h1 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.4rem;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.app-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-nav a:hover,
+.app-nav a[aria-current="page"] {
+  background: var(--brand-100);
+}
+
+.app-nav a[aria-current="page"] {
+  box-shadow: inset 0 -2px var(--primary);
+}
+
+.app-nav a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+#root > main {
+  width: min(var(--app-content-width), calc(100% - 2 * var(--app-gutter)));
+  margin: 28px auto;
+}
+
+#root > main > section + section {
+  margin-top: 24px;
+}
+
+#root > main > section > h2,
+.creditor-group-heading {
+  margin: 0 0 8px;
+  padding: 10px 16px;
+  border-radius: 5px;
+  background: var(--brand-100);
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+.creditor-group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.creditor-group-heading > h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.creditor-group-status {
+  min-width: 0;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.creditor-group-status > span {
+  display: block;
+  animation: creditor-status-fade 350ms ease-out 4s forwards;
+}
+
+.creditor-queue-intro {
+  max-inline-size: 64ch;
+  margin: 0 0 20px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@keyframes creditor-status-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creditor-group-status > span {
+    animation-duration: 1ms;
+  }
+}

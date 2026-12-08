@@ -1,0 +1,115 @@
+.supplier-decision {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.supplier-decision > label {
+  display: grid;
+  gap: 5px;
+  width: min(100%, 19rem);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.supplier-decision :is(select, button) {
+  min-height: 42px;
+  border: 1px solid var(--brand-300);
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.supplier-decision select {
+  width: 100%;
+  appearance: none;
+  padding: 8px 40px 8px 12px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 400;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23002d58' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.supplier-decision button {
+  padding: 8px 16px;
+  background: var(--brand-100);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.supplier-decision button[aria-pressed="true"] {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.supplier-decision button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+
+.supplier-decision__confirmation {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.supplier-decision__confirmation p {
+  margin: 0;
+  color: var(--text);
+}
+
+.supplier-decision button[type="submit"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.supplier-decision button[type="submit"]:enabled:hover {
+  background: var(--primary-hover);
+}
+
+.supplier-decision button:disabled {
+  background: var(--gray-200);
+  border-color: var(--border);
+  color: #53606b;
+  cursor: default;
+}
+
+.supplier-decision :is(select, button):focus-visible {
+  outline: 3px solid var(--primary-hover);
+  outline-offset: 3px;
+}
+
+.supplier-decision input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--brand-300);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.supplier-decision input[type="text"]:focus-visible {
+  outline: 3px solid var(--primary-hover);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .supplier-decision select {
+    appearance: auto;
+    background-image: none;
+  }
+}
